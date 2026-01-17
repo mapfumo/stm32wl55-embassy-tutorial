@@ -1,0 +1,20 @@
+[target.'cfg(all(target_arch = "arm", target_os = "none"))']
+# Use probe-rs for flashing and debugging.
+runner = "probe-rs run --chip STM32WL55JCIx"
+
+rustflags = [
+  # Linker script provided by the cortex-m-rt crate.
+  "-C", "link-arg=-Tlink.x",
+  # Defmt RTT logging support.
+  "-C", "link-arg=-Tdefmt.x",
+
+  # Optimize for size.
+  "-C", "no-vectorize-loops",
+]
+
+[build]
+# Target for STM32WL55 (Cortex-M4F with hardware floating point).
+target = "thumbv7em-none-eabihf"
+
+[env]
+DEFMT_LOG = "info"
